@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>IT Support Portal</h1>
+    <p>Having trouble? Log a ticket and our team will resolve it ASAP.</p>
+</div>
+
+<div class="form-card">
+    <form action="/submit" method="POST">
+        <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required placeholder="John Doe">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="john@example.com">
+        </div>
+
+        <div class="row">
+            <div class="form-group half">
+                <label for="issue_type">Issue Type</label>
+                <select id="issue_type" name="issue_type">
+                    <option value="Hardware">Hardware Fault</option>
+                    <option value="Software">Software Crash</option>
+                    <option value="Access">Access/Login</option>
+                    <option value="Network">Network/WiFi</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group half">
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                    <option value="Low">Low - Informational</option>
+                    <option value="Medium" selected>Medium - Normal</option>
+                    <option value="High">High - Urgent</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Detailed Description</label>
+            <textarea id="description" name="description" rows="5" required
+                placeholder="Describe the issue..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Ticket</button>
+    </form>
+</div>
+
+<!-- Simple URL parameter check for success message -->
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('success')) {
+        alert("Success! Your ticket has been submitted.");
+        window.history.replaceState({}, document.title, "/");
+    }
+</script>
+{% endblock %}

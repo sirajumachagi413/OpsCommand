@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Incident Dashboard</h1>
+    <div class="stats">
+        <span class="badge badge-total">{{ tickets|length }} Total</span>
+    </div>
+</div>
+
+<div class="table-container">
+    <table class="ticket-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Reporter</th>
+                <th>Issue</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+            <tr class="ticket-row" data-id="{{ ticket.id }}">
+                <td>#{{ ticket.id }}</td>
+                <td>
+                    <div class="reporter-info">
+                        <span class="name">{{ ticket.reporter_name }}</span>
+                        <span class="email">{{ ticket.email }}</span>
+                    </div>
+                </td>
+                <td>
+                    <span class="issue-type">{{ ticket.issue_type }}</span>
+                    <p class="desc-preview" title="{{ ticket.description }}">{{ ticket.description[:50] }}...</p>
+                </td>
+                <td>
+                    <span class="badge badge-{{ ticket.priority|lower }}">{{ ticket.priority }}</span>
+                </td>
+                <td>
+                    <span class="status status-{{ ticket.status|lower }}">{{ ticket.status }}</span>
+                </td>
+                <td>
+                    {% if ticket.status == 'Open' %}
+                    <button class="btn-resolve" data-id="{{ ticket.id }}">Resolve</button>
+                    {% else %}
+                    <span class="resolved-check">✓</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+            {% if tickets|length == 0 %}
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 2rem;">No tickets found. Good job!</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

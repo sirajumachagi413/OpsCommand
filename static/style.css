@@ -1,0 +1,221 @@
+:root {
+    --primary-color: #0f62fe;
+    --primary-hover: #0353e9;
+    --bg-color: #f4f4f4;
+    --card-bg: #ffffff;
+    --text-main: #161616;
+    --text-muted: #525252;
+    --border-radius: 8px;
+    --danger: #da1e28;
+    --warning: #f1c21b;
+    --success: #24a148;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    background: #161616;
+    color: white;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+}
+
+.logo .highlight {
+    color: var(--primary-color);
+}
+
+.nav-links a {
+    color: #c6c6c6;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: white;
+}
+
+.btn-dashboard {
+    background: var(--primary-color);
+    padding: 8px 16px;
+    border-radius: 4px;
+    color: white !important;
+}
+
+/* Forms */
+.form-card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box; /* Fix padding issues */
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--primary-color);
+    border-color: transparent;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+}
+
+.row .half {
+    flex: 1;
+}
+
+.btn-submit {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background: var(--primary-hover);
+}
+
+/* Dashboard */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.table-container {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    overflow-x: auto;
+}
+
+.ticket-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ticket-table th, .ticket-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.ticket-table th {
+    background: #f9f9f9;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.reporter-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.reporter-info .email {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Badges */
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.badge-high { background: #ffd7d9; color: var(--danger); }
+.badge-medium { background: #fff8e1; color: #b77c0b; } /* Adjusted contrast */
+.badge-low { background: #defbe6; color: var(--success); }
+
+.status-open {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.status-resolved {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.btn-resolve {
+    background: white;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-resolve:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.hero-section {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.hero-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
